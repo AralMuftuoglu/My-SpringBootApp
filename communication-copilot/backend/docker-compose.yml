@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: commcopilot-db
+    environment:
+      POSTGRES_DB: communication_copilot
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+      - "5433:5432"
+    volumes:
+      - commcopilot_pgdata:/var/lib/postgresql/data
+
+volumes:
+  commcopilot_pgdata:
